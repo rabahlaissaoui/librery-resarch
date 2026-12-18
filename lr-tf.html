@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical English Quiz - 20 True/False</title>
+<style>
+  :root{
+    --navy:#1e4d7c;
+    --ink:#15324f;
+    --muted:#5f7d9a;
+    --line:#cfe0f0;
+    --bg:#e9f2fa;
+    --green:#2e8b57;
+    --red:#c0392b;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:#e9f2fa;
+    color:#15324f;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    padding:28px 16px;
+  }
+  .wrap{max-width:760px;margin:0 auto}
+  .top{text-align:center;margin-bottom:18px}
+  .top h1{
+    margin:0 0 8px;
+    font-size:clamp(1.55rem,4vw,2.2rem);
+    line-height:1.15;
+    color:#12395c;
+    letter-spacing:-.02em;
+  }
+  .sub{margin:0;color:#5f7d9a;font-size:.95rem;line-height:1.45}
+  .card{
+    background:#fff;
+    border-radius:32px;
+    padding:26px 26px 24px;
+    box-shadow:0 18px 45px rgba(30,77,124,.12),0 2px 0 rgba(255,255,255,.8) inset;
+    border:1px solid #dbe9f5;
+  }
+  .meta{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    align-items:center;
+    margin-bottom:12px;
+  }
+  .pill{
+    display:inline-flex;
+    align-items:center;
+    padding:8px 13px;
+    border-radius:999px;
+    background:#edf6ff;
+    border:1px solid #cfe4f7;
+    color:#1e4d7c;
+    font-weight:800;
+    font-size:.78rem;
+    letter-spacing:.02em;
+    white-space:nowrap;
+  }
+  .progress{
+    height:12px;
+    background:#dcebf8;
+    border-radius:999px;
+    overflow:hidden;
+    margin-bottom:22px;
+    border:1px solid #cfe0f0;
+  }
+  .bar{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#4fc3f7,#5eead4);
+    border-radius:999px;
+    transition:width .35s ease;
+  }
+  .q{
+    margin:0 0 18px;
+    font-size:1.12rem;
+    line-height:1.45;
+    color:#12395c;
+    font-weight:800;
+  }
+  .options{display:grid;gap:12px}
+  .option{
+    display:block;
+    width:100%;
+    text-align:left;
+    background:#f7fbff;
+    border:2px solid #d8e8f6;
+    color:#15324f;
+    border-radius:50px;
+    padding:14px 18px;
+    font-size:1rem;
+    font-weight:650;
+    cursor:pointer;
+    box-shadow:0 5px 0 #d4e3f0;
+    transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease,background .12s ease;
+    font-family:inherit;
+    line-height:1.35;
+  }
+  .option:hover:not(:disabled){
+    transform:translateY(-2px);
+    border-color:#9cc9ee;
+    box-shadow:0 7px 0 #c9dceb;
+  }
+  .option:active:not(:disabled){
+    transform:translateY(3px);
+    box-shadow:0 2px 0 #d4e3f0;
+  }
+  .option:disabled{cursor:default;opacity:1}
+  .option.correct{
+    background:#e7f7ee;
+    border-color:#2e8b57;
+    color:#145a35;
+    box-shadow:0 5px 0 #bfe3cf;
+  }
+  .option.wrong{
+    background:#fdecea;
+    border-color:#c0392b;
+    color:#8e2318;
+    box-shadow:0 5px 0 #f2c6c0;
+  }
+  .feedback{
+    margin-top:16px;
+    padding:14px 16px;
+    border-radius:18px;
+    line-height:1.5;
+    font-size:.95rem;
+    border:1px solid transparent;
+    background:#f3f9ff;
+  }
+  .feedback.correct{
+    background:#eaf8f0;
+    border-color:#bfe3cf;
+    color:#145a35;
+  }
+  .feedback.wrong{
+    background:#fdf0ee;
+    border-color:#f2c6c0;
+    color:#8e2318;
+  }
+  .feedback strong{display:block;margin-bottom:4px}
+  .hidden{display:none!important}
+  .final{text-align:center}
+  .final h2{margin:0 0 8px;font-size:1.55rem;color:#12395c}
+  .score-big{
+    font-size:2.3rem;
+    font-weight:900;
+    color:#1e4d7c;
+    margin:10px 0 4px;
+    letter-spacing:-.03em;
+  }
+  .advice{
+    color:#5f7d9a;
+    margin:0 auto 18px;
+    max-width:520px;
+    line-height:1.5;
+  }
+  .review{
+    text-align:left;
+    margin-top:20px;
+    border-top:1px dashed #cfe0f0;
+    padding-top:18px;
+  }
+  .review h3{margin:0 0 12px;font-size:1.05rem;color:#12395c}
+  .review-item{
+    background:#f8fbff;
+    border:1px solid #dcebf8;
+    border-radius:18px;
+    padding:14px;
+    margin-bottom:12px;
+  }
+  .review-item .rq{font-weight:800;color:#12395c;margin-bottom:8px;line-height:1.4}
+  .review-item .ra{color:#8e2318;font-size:.9rem;margin:4px 0;line-height:1.4}
+  .review-item .rc{color:#145a35;font-size:.9rem;margin:4px 0;line-height:1.4}
+  .review-item .rx{color:#5f7d9a;font-size:.9rem;line-height:1.45;margin-top:6px}
+  .no-review{color:#5f7d9a;font-size:.95rem;line-height:1.5}
+  .btn{display:block;background:#1e4d7c;border:none;color:#fff;font-size:1.05rem;
+       font-weight:700;padding:16px 26px;border-radius:50px;width:100%;
+       cursor:pointer;box-shadow:0 8px 0 #0b2a44;margin-top:16px;
+       font-family:inherit;text-align:center;text-decoration:none}
+  .btn:active{transform:translateY(5px);box-shadow:0 3px 0 #0b2a44}
+  .btn.green{background:#2e8b57;box-shadow:0 8px 0 #1c5e39}
+  .btn.green:active{box-shadow:0 3px 0 #1c5e39}
+  .btn.back{background:#fff;color:#1e4d7c;border:3px solid #c2d9f0;
+            box-shadow:0 8px 0 #d9e6f2}
+  .btn.back:active{transform:translateY(5px);box-shadow:0 3px 0 #d9e6f2}
+  @media (max-width:600px){
+    body{padding:18px 10px}
+    .card{padding:20px 16px}
+    .option{font-size:.95rem;padding:13px 16px}
+    .score-big{font-size:1.9rem}
+    .top h1{font-size:1.4rem}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Medical English Quiz - 20 True/False</h1>
+    <p class="sub">Concept-check true/false practice with instant feedback.</p>
+  </header>
+
+  <section class="card" id="quizCard">
+    <div class="meta">
+      <span class="pill" id="qCounter">Question 1 of 20</span>
+      <span class="pill" id="scorePill">Score 0</span>
+    </div>
+    <div class="progress" aria-hidden="true"><div class="bar" id="bar"></div></div>
+    <h2 class="q" id="questionText"></h2>
+    <div class="options" id="options"></div>
+    <div class="feedback hidden" id="feedback"></div>
+    <button class="btn green" id="nextBtn" type="button" style="display:none">Next question</button>
+  </section>
+
+  <section class="card final hidden" id="finalCard">
+    <h2>Quiz complete</h2>
+    <div class="score-big" id="finalScore">0 / 20 (0%)</div>
+    <p class="advice" id="advice"></p>
+    <div class="review" id="review"></div>
+    <button class="btn green" id="restartBtn" type="button">Try again</button>
+    <button class="btn back" id="backBtn" type="button">Back to quizzes</button>
+  </section>
+</div>
+
+<script>
+  const questions = [
+    {
+      q: "Academic libraries and public libraries serve the same audience and both focus on expert-checked research sources.",
+      options: ["True", "False"],
+      answer: 1,
+      why: "Academic libraries serve university study and provide expert-checked sources, while public libraries are open to everyone and offer general reading books."
+    },
+    {
+      q: "A printed catalogue is searched by hand and can provide a shelf or call number.",
+      options: ["True", "False"],
+      answer: 0,
+      why: "A printed catalogue is a manual search tool that gives a shelf or call number, after which the librarian can help locate the item."
+    },
+    {
+      q: "A computer search engine in a library can search by author, title, or keywords.",
+      options: ["True", "False"],
+      answer: 0,
+      why: "Computer searching allows searches by author, title, or keywords."
+    },
+    {
+      q: "Using synonyms for keywords usually narrows a search and reduces the chance of finding useful material.",
+      options: ["True", "False"],
+      answer: 1,
+      why: "The golden search rule says to use synonyms to get more and better results."
+    },
+    {
+      q: "Academic journals generally publish new findings faster than books.",
+      options: ["True", "False"],
+      answer: 0,
+      why: "Journals publish expert-checked articles faster than books, so they are more current."
+    },
+    {
+      q: "Books are usually quicker to publish than academic journals, so they are always more current.",
+      options: ["True", "False"],
+      answer: 1,
+      why: "Books take a long time to write, edit, and print, while journals publish faster and are therefore newer."
+    },
+    {
+      q: "Skim reading is a slow, careful reading of selected sources that should take at least 6 hours.",
+      options: ["True", "False"],
+      answer: 1,
+      why: "Skim reading is fast reading of titles and summaries and should take at least 2 hours; deep reading is the slow, careful reading that takes at least 6 hours."
+    },
+    {
+      q: "Deep reading should take at least 6 hours and should end with finished notes.",
+      options: ["True", "False"],
+      answer: 0,
+      why: "Deep reading is careful reading of chosen sources for at least 6 hours, finishing the notes."
+    },
+    {
+      q: "The first-draft step requires polished final prose with no abbreviations or symbols.",
+      options: ["True", "False"],
+      answer: 1,
+      why: "The first draft is rough and records main ideas, key points, and useful quotes; later notes can use headings, lists, abbreviations, and symbols."
+    },
+    {
+      q: "If a search produces too few sources, a student should improve the keyword list and repeat the search steps.",
+      options: ["True", "False"],
+      answer: 0,
+      why: "When there are not enough sources, the keyword list should be changed or improved, and the search steps should be repeated."
+    },
+    {
+      q: "Every note page should record the title, author name, year, and page references.",
+      options: ["True", "False"],
+      answer: 0,
+      why: "The four mandatory details at the top of every note page are title, author name, year, and page references."
+    },
+    {
+      q: "Peer review means anyone may publish immediately without expert checking.",
+      options: ["True", "False"],
+      answer: 1,
+      why: "Peer review means experts in the same subject check and approve a study before publication; immediate publishing without review describes general Internet material."
+    },
+    {
+      q: "In the longevity example, women keep more T cells as they age, giving stronger protection against flu and pneumonia.",
+      options: ["True", "False"],
+      answer: 0,
+      why: "The example states that women keep more T cells as they grow older, giving stronger protection against deadly flu and pneumonia."
+    },
+    {
+      q: "The thymus gland produces T cells, which are white blood cells that fight serious infections.",
+      options: ["True", "False"],
+      answer: 0,
+      why: "The thymus gland makes T cells, and T cells are special white blood cells that fight infections such as flu and pneumonia."
+    },
+    {
+      q: "Academic journals are collections of expert-checked articles written by researchers to share new discoveries quickly.",
+      options: ["True", "False"],
+      answer: 0,
+      why: "Academic journals contain expert-checked articles by researchers and are a fast way to share new discoveries."
+    },
+    {
+      q: "The Internet is described as a real building with organised physical books and digital databases.",
+      options: ["True", "False"],
+      answer: 1,
+      why: "A real building with organised physical books and digital databases describes an academic library; the Internet is a virtual computer network."
+    },
+    {
+      q: "A public library is open to everyone and offers general reading books.",
+      options: ["True", "False"],
+      answer: 0,
+      why: "Public libraries are open to everyone and provide general reading books."
+    },
+    {
+      q: "When lecture notes are unclear, university study expects students to rely only on lecture notes and avoid independent research.",
+      options: ["True", "False"],
+      answer: 1,
+      why: "University study requires self-study and independent research when lecture notes are unclear or incomplete."
+    },
+    {
+      q: "The recommended search plan includes 30 minutes for the library catalogue and 30 minutes for online databases.",
+      options: ["True", "False"],
+      answer: 0,
+      why: "The time split gives 30 minutes to the library catalogue and 30 minutes to online databases."
+    },
+    {
+      q: "The four required note-page details are title, author name, year, and publisher city.",
+      options: ["True", "False"],
+      answer: 1,
+      why: "The four details are title, author name, year, and page references, not publisher city."
+    }
+  ];
+
+  var current = 0;
+  var score = 0;
+  var locked = false;
+  var answers = [];
+
+  var quizCard = document.getElementById("quizCard");
+  var finalCard = document.getElementById("finalCard");
+  var qCounter = document.getElementById("qCounter");
+  var scorePill = document.getElementById("scorePill");
+  var bar = document.getElementById("bar");
+  var questionText = document.getElementById("questionText");
+  var optionsBox = document.getElementById("options");
+  var feedback = document.getElementById("feedback");
+  var nextBtn = document.getElementById("nextBtn");
+  var finalScore = document.getElementById("finalScore");
+  var advice = document.getElementById("advice");
+  var review = document.getElementById("review");
+  var restartBtn = document.getElementById("restartBtn");
+  var backBtn = document.getElementById("backBtn");
+
+  function renderQuestion() {
+    locked = false;
+    var q = questions[current];
+    qCounter.textContent = "Question " + (current + 1) + " of " + questions.length;
+    scorePill.textContent = "Score " + score;
+    bar.style.width = ((current / questions.length) * 100) + "%";
+    questionText.textContent = q.q;
+    optionsBox.innerHTML = "";
+    feedback.className = "feedback hidden";
+    feedback.innerHTML = "";
+    nextBtn.style.display = "none";
+    nextBtn.textContent = current === questions.length - 1 ? "See results" : "Next question";
+
+    q.options.forEach(function(optionText, index) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "option";
+      button.textContent = optionText;
+      button.addEventListener("click", function() {
+        handleAnswer(index);
+      });
+      optionsBox.appendChild(button);
+    });
+  }
+
+  function handleAnswer(selected) {
+    if (locked) return;
+    locked = true;
+
+    var q = questions[current];
+    var isCorrect = selected === q.answer;
+    var buttons = optionsBox.querySelectorAll("button");
+
+    buttons.forEach(function(button, index) {
+      button.disabled = true;
+      if (index === q.answer) button.classList.add("correct");
+      if (index === selected && selected !== q.answer) button.classList.add("wrong");
+    });
+
+    if (isCorrect) score++;
+
+    answers[current] = {
+      selected: selected,
+      correct: q.answer,
+      isCorrect: isCorrect
+    };
+
+    scorePill.textContent = "Score " + score;
+    feedback.className = "feedback " + (isCorrect ? "correct" : "wrong");
+    feedback.innerHTML = "";
+    var title = document.createElement("strong");
+    title.textContent = isCorrect ? "Correct." : "Incorrect.";
+    var why = document.createElement("span");
+    why.textContent = q.why;
+    feedback.appendChild(title);
+    feedback.appendChild(why);
+    feedback.classList.remove("hidden");
+
+    nextBtn.style.display = "block";
+    nextBtn.textContent = current === questions.length - 1 ? "See results" : "Next question";
+  }
+
+  function showFinal() {
+    quizCard.classList.add("hidden");
+    finalCard.classList.remove("hidden");
+    var pct = Math.round((score / questions.length) * 100);
+    finalScore.textContent = score + " / " + questions.length + " (" + pct + "%)";
+
+    if (pct >= 90) {
+      advice.textContent = "Excellent. You have a strong command of the exam-level material.";
+    } else if (pct >= 75) {
+      advice.textContent = "Very good. Review the few missed points and you will be ready.";
+    } else if (pct >= 50) {
+      advice.textContent = "Good effort. Revisit the missed concepts and try again.";
+    } else {
+      advice.textContent = "Keep practising. Focus on the review list, then retake the quiz.";
+    }
+
+    review.innerHTML = "";
+    var wrongItems = [];
+    for (var i = 0; i < questions.length; i++) {
+      if (!answers[i] || !answers[i].isCorrect) {
+        wrongItems.push(i);
+      }
+    }
+
+    if (wrongItems.length === 0) {
+      var none = document.createElement("p");
+      none.className = "no-review";
+      none.textContent = "No questions to review. Excellent work.";
+      review.appendChild(none);
+      return;
+    }
+
+    var heading = document.createElement("h3");
+    heading.textContent = "Questions to review";
+    review.appendChild(heading);
+
+    wrongItems.forEach(function(index) {
+      var q = questions[index];
+      var a = answers[index];
+
+      var item = document.createElement("div");
+      item.className = "review-item";
+
+      var rq = document.createElement("div");
+      rq.className = "rq";
+      rq.textContent = "Question " + (index + 1) + ": " + q.q;
+
+      var ra = document.createElement("div");
+      ra.className = "ra";
+      ra.textContent = "Your answer: " + q.options[a.selected];
+
+      var rc = document.createElement("div");
+      rc.className = "rc";
+      rc.textContent = "Correct answer: " + q.options[q.answer];
+
+      var rx = document.createElement("div");
+      rx.className = "rx";
+      rx.textContent = "Why: " + q.why;
+
+      item.appendChild(rq);
+      item.appendChild(ra);
+      item.appendChild(rc);
+      item.appendChild(rx);
+      review.appendChild(item);
+    });
+  }
+
+  nextBtn.addEventListener("click", function() {
+    if (current < questions.length - 1) {
+      current++;
+      renderQuestion();
+    } else {
+      showFinal();
+    }
+  });
+
+  restartBtn.addEventListener("click", function() {
+    current = 0;
+    score = 0;
+    locked = false;
+    answers = [];
+    finalCard.classList.add("hidden");
+    quizCard.classList.remove("hidden");
+    renderQuestion();
+  });
+
+  backBtn.addEventListener('click', function() {
+    var url = window.location.href;
+    var base = url.substring(0, url.lastIndexOf('/') + 1);
+    window.location.href = base + 'index.html';
+  });
+
+  renderQuestion();
+</script>
+</body>
+</html>
